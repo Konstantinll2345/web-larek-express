@@ -9,7 +9,13 @@ export const {
   UPLOAD_PATH = 'images',
   UPLOAD_PATH_TEMP = 'temp',
   ORIGIN_ALLOW = 'http://localhost:5173',
-  JWT_SECRET = 'super-strong-secret',
+  AUTH_ACCESS_TOKEN_EXPIRY = '10m',
+  AUTH_REFRESH_TOKEN_EXPIRY = '7d',
 } = process.env;
 
-export const PUBLIC_DIR = path.join(__dirname, 'public');
+export const { JWT_SECRET } = process.env;
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET must be set in environment');
+}
+
+export const PUBLIC_DIR = path.join(__dirname, '../public');

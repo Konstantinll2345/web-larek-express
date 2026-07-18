@@ -1,6 +1,5 @@
 import { celebrate, Joi, Segments } from 'celebrate';
 
-
 export const validateCreateProduct = celebrate({
   [Segments.BODY]: Joi.object().keys({
     title: Joi.string().min(2).max(30).required(),
@@ -13,7 +12,6 @@ export const validateCreateProduct = celebrate({
     price: Joi.number().allow(null).default(null),
   }),
 });
-
 
 export const validateCreateOrder = celebrate({
   [Segments.BODY]: Joi.object().keys({
